@@ -1,0 +1,117 @@
+'use client';
+import React, {useState} from 'react';
+
+export default function Booking() {
+ const [formData, setFormData] = useState({
+  name: '',
+  email: '',
+  size: 'small',
+ });
+
+ // Handle input changes
+ const handleChange = (e) => {
+  const {name, value} = e.target;
+  setFormData((prev) => ({
+   ...prev,
+   [name]: value,
+  }));
+ };
+
+ // Handle form submit
+ const handleSubmit = (e) => {
+  e.preventDefault();
+  console.log('Booking Form Data:', formData);
+ };
+
+ return (
+  <section className="section-book">
+   <div className="row">
+    <div className="book">
+     <div className="book__form">
+      <form onSubmit={handleSubmit} className="form">
+       <div className="u-margin-bottom-medium">
+        <h2 className="heading-secondary">Start booking now</h2>
+       </div>
+
+       {/* Name */}
+       <div className="form__group">
+        <input
+         type="text"
+         className="form__input"
+         placeholder="Full name"
+         id="name"
+         name="name"
+         value={formData.name}
+         onChange={handleChange}
+         required
+        />
+        <label htmlFor="name" className="form__label">
+         Full name
+        </label>
+       </div>
+
+       {/* Email */}
+       <div className="form__group">
+        <input
+         type="email"
+         className="form__input"
+         placeholder="Email address"
+         id="email"
+         name="email"
+         value={formData.email}
+         onChange={handleChange}
+         required
+        />
+        <label htmlFor="email" className="form__label">
+         Email address
+        </label>
+       </div>
+
+       {/* Radio buttons */}
+       <div className="form__group u-margin-bottom-medium">
+        <div className="form__radio-group">
+         <input
+          type="radio"
+          className="form__radio-input"
+          id="small"
+          name="size"
+          value="small"
+          checked={formData.size === 'small'}
+          onChange={handleChange}
+         />
+         <label htmlFor="small" className="form__radio-label">
+          <span className="form__radio-button"></span>
+          Small tour group
+         </label>
+        </div>
+
+        <div className="form__radio-group">
+         <input
+          type="radio"
+          className="form__radio-input"
+          id="large"
+          name="size"
+          value="large"
+          checked={formData.size === 'large'}
+          onChange={handleChange}
+         />
+         <label htmlFor="large" className="form__radio-label">
+          <span className="form__radio-button"></span>
+          Large tour group
+         </label>
+        </div>
+       </div>
+
+       {/* Submit */}
+       <div className="form__group">
+        <button type="submit" className="btn btn--green">
+         Next step &rarr;
+        </button>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div>
+  </section>
+ );
+}
