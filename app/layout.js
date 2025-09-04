@@ -1,6 +1,7 @@
 import {Lato} from 'next/font/google';
 import './globals.scss';
 import '../public/icon-font.css'
+import '../public/css/style.css'
 
 const lato = Lato({
  subsets: ['latin'],
